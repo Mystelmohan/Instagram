@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="phone-mockup">
+            <div class="login-box">
+                <div class="logo">
+                    <h1>Instagram</h1>
+                </div>
+                
+                <form id="loginForm">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Phone number, username, or email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <button type="submit" class="login-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Celebration Overlay -->
+    <div id="celebrationOverlay" class="celebration-overlay hidden">
+        <div class="celebration-content">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <div class="celebration-card">
+                <div class="success-icon">✓</div>
+                <h2>🎉 Congratulations! 🎉</h2>
+                <p class="celebration-message">Your friend got a referral!</p>
+                <div class="fireworks">
+                    <div class="firework"></div>
+                    <div class="firework"></div>
+                    <div class="firework"></div>
+                </div>
+                <button id="closeBtn" class="close-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

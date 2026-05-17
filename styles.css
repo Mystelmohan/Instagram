@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.phone-mockup {
+    width: 100%;
+}
+
+.login-box {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    padding: 60px 50px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo h1 {
+    font-family: 'Billabong', cursive;
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 40px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 400;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    background: #fafafa;
+    border: 1px solid #dbdbdb;
+    border-radius: 6px;
+    padding: 16px 14px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #a8a8a8;
+}
+
+.login-btn {
+    background: #0095f6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+}
+
+.login-btn:hover {
+    background: #1877f2;
+    transform: translateY(-1px);
+}
+
+
+
+/* Celebration Overlay */
+.celebration-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.celebration-overlay.hidden {
+    display: none;
+}
+
+.celebration-content {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.celebration-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    animation: slideUp 0.5s ease-out;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 40px;
+    color: white;
+    animation: scaleIn 0.5s ease-out 0.2s both;
+}
+
+.celebration-card h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.celebration-message {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+
+
+.close-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+    animation: fadeInUp 0.6s ease-out 0.7s both;
+}
+
+.close-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #f0f;
+    animation: confetti-fall 3s linear forwards;
+}
+
+/* Fireworks */
+.fireworks {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: firework 1s ease-out infinite;
+}
+
+.firework:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.firework:nth-child(2) {
+    top: 30%;
+    right: 20%;
+    animation-delay: 0.3s;
+}
+
+.firework:nth-child(3) {
+    top: 40%;
+    left: 50%;
+    animation-delay: 0.6s;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes confetti-fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes firework {
+    0% {
+        transform: translate(0, 0);
+        opacity: 1;
+        box-shadow: 0 0 0 0 #ff0, 0 0 0 0 #f0f, 0 0 0 0 #0ff;
+    }
+    100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+        box-shadow: 0 0 20px 10px #ff0, 0 0 20px 10px #f0f, 0 0 20px 10px #0ff;
+    }
+}
+
+/* Responsive Media Queries */
+
+/* Tablets and smaller desktops */
+@media (max-width: 768px) {
+    .container {
+        max-width: 380px;
+    }
+
+    .login-box {
+        padding: 50px 40px;
+    }
+
+    .logo h1 {
+        font-size: 56px;
+    }
+
+    input {
+        padding: 14px 12px;
+        font-size: 14px;
+    }
+
+    .login-btn {
+        padding: 12px 16px;
+        font-size: 15px;
+    }
+
+    .celebration-card {
+        padding: 35px 25px;
+    }
+
+    .celebration-card h2 {
+        font-size: 24px;
+    }
+
+    .celebration-message {
+        font-size: 16px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .login-box {
+        padding: 40px 30px;
+        border-radius: 8px;
+    }
+
+    .logo h1 {
+        font-size: 48px;
+        margin-bottom: 35px;
+    }
+
+    input {
+        padding: 13px 12px;
+        font-size: 14px;
+        border-radius: 5px;
+    }
+
+    .login-btn {
+        padding: 12px 16px;
+        font-size: 15px;
+        border-radius: 8px;
+    }
+
+    .celebration-content {
+        padding: 15px;
+    }
+
+    .celebration-card {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+
+    .success-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+        margin-bottom: 15px;
+    }
+
+    .celebration-card h2 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .celebration-message {
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+
+    .close-btn {
+        padding: 10px 35px;
+        font-size: 15px;
+        border-radius: 20px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 360px) {
+    .login-box {
+        padding: 35px 25px;
+    }
+
+    .logo h1 {
+        font-size: 42px;
+        margin-bottom: 30px;
+    }
+
+    input {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .login-btn {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    .celebration-card {
+        padding: 25px 15px;
+    }
+
+    .success-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .celebration-card h2 {
+        font-size: 20px;
+    }
+
+    .celebration-message {
+        font-size: 14px;
+    }
+
+    .close-btn {
+        padding: 9px 30px;
+        font-size: 14px;
+    }
+}
